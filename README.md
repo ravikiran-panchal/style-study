@@ -4,7 +4,20 @@ Point it at a creator's videos (links to YouTube videos, Shorts, reels, a playli
 
 Works with **Claude Code** (Claude runs everything and can place the board in Figma or Canva for you) and with the **free Claude chat** (you double-click three launchers; Claude reads the material and writes the board; you drag the result into Figma or Canva).
 
-## Get it
+## Install with Claude (easiest)
+In **Claude Code** (desktop app Code tab, terminal or IDE), just ask:
+
+> Install the style-study plugin from github.com/ravikiran-panchal/style-study
+
+Or type it yourself:
+```
+/plugin install style-study --marketplace ravikiran-panchal/style-study
+```
+Then run `/reload-plugins` (or start a new session) and say "style-study of <links>, Figma board". On first use Claude sets up the tools (about 700 MB, once) in `~/style-study` (Windows: `%USERPROFILE%\style-study`), or type `/style-study:setup`.
+
+**Claude chat on the web** can't install programs on your computer. Use the download below and the double-click launchers (`SOP.txt`); chat does the studying.
+
+## Get it (download)
 Either download works, with nothing to install by hand:
 - **style-study.zip** from [Releases](../../releases) (~750 MB): everything already inside, works offline after.
 - **Code > Download ZIP** (small): the first double-click of any launcher in `mac/` or `windows/` downloads the tools (Python, ffmpeg, whisper.cpp, yt-dlp, Deno) and the speech model from this project's release, once (~700 MB, needs internet).

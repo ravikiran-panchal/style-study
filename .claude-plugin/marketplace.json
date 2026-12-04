@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "style-study",
+  "description": "Study a creator's edit style from their videos and get a Figma or Canva style board.",
+  "owner": { "name": "ravikiran-panchal", "url": "https://github.com/ravikiran-panchal" },
+  "plugins": [
+    {
+      "name": "style-study",
+      "description": "Videos in, a Figma or Canva style board out. Installs its own tools (ffmpeg, whisper.cpp, yt-dlp, Python) on first use.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

@@ -2,6 +2,17 @@
 
 You are Claude (Claude Code, or another agent that can run commands). This folder is a skill: `SKILL.md` is the method; this file is how to get the tools running and how to call them. The human's guide is `SOP.txt`.
 
+## 0. The user asked you to install style-study for them
+If you are Claude Code (you can run commands on their computer):
+1. Install the plugin: `claude plugin install style-study --marketplace ravikiran-panchal/style-study`
+   (older Claude Code: `claude plugin marketplace add ravikiran-panchal/style-study`, then `claude plugin install style-study@style-study`).
+2. Tell them about the tools download (about 700 MB once, into `~/style-study`, Windows `%USERPROFILE%\style-study`) and wait for their yes. Then run the setup script from the installed plugin:
+   - macOS: `bash ~/.claude/plugins/cache/style-study/style-study/*/setup/install.sh` (if several versions are there, the newest)
+   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File <that folder>\setup\install.ps1`
+   It copies the kit into the kit folder, downloads the tools and ends with doctor's `READY`.
+3. Tell them to run `/reload-plugins` (or open a new session) so the skill loads, and how to start: "style-study of <links>, Figma board" (or Canva).
+If you are Claude chat on the web, you can't install programs on their computer: point them to `style-study.zip` on the Releases page and `SOP.txt`.
+
 ## 1. Is it already installed?
 Run doctor with the bundled Python:
 
@@ -48,6 +59,8 @@ PY -I engine/stylestudy.py remove  "<study>" V04
 | `engine/ss_board.py` | board.json to PNG sections, PDF, HTML and manifest; extra stills and motion strips |
 | `engine/ss_common.py` | finding tools, probing media, frames, fonts |
 | `mac/*.command`, `windows/*.bat` | double-click launchers for people without Claude Code |
+| `.claude-plugin/`, `skills/style-study/`, `commands/setup.md` | the Claude Code plugin: marketplace + manifest, the plugin's skill, `/style-study:setup` |
+| `setup/install.sh`, `setup/install.ps1` | copy the kit into the kit folder and fetch the tools (what the plugin runs) |
 | `dev/make_release.sh` | maintainer: builds the Releases zips |
 
 ## 6. Known limits (tell the user when they matter)

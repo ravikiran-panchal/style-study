@@ -25,10 +25,20 @@ What's in the folder
   mac/                 Mac launchers + bundled tools
   windows/             Windows launchers + bundled tools
   models/              the speech-recognition model
+  .claude-plugin/, skills/, commands/, setup/   the Claude Code plugin (install with Claude, step 1)
 
 
 STEP 1. INSTALL (once)
 ----------------------
+EASIEST, with Claude Code (desktop app Code tab, terminal or IDE): ask Claude
+    Install the style-study plugin from github.com/ravikiran-panchal/style-study
+  Claude installs the plugin, asks before downloading the tools (about 700 MB, once), puts everything in
+  your home folder (Mac: ~/style-study, Windows: C:\Users\<you>\style-study) and checks it says READY.
+  Or type it yourself in Claude Code:   /plugin install style-study --marketplace ravikiran-panchal/style-study
+  then  /style-study:setup .  Open a new session (or type /reload-plugins) and skip to STEP 3 A.
+  The launchers in that folder (mac/ or windows/) also work for STEP 2 by hand.
+
+WITHOUT Claude Code (Claude chat on the web can't install programs on your computer):
 Download it either way. Both work.
   A) Releases page: style-study.zip (about 750 MB). Everything is already inside; works offline after.
   B) The green "Code" button > Download ZIP (small). The first time you double-click any launcher,

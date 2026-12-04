@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ROOT = Path(__file__).resolve().parent.parent
 IS_WIN = os.name == "nt"
 PLAT_DIR = ROOT / ("windows" if IS_WIN else "mac") / "tools" / "bin"

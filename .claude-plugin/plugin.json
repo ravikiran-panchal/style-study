@@ -1,0 +1,10 @@
+{
+  "name": "style-study",
+  "version": "1.1.0",
+  "description": "Study a creator's or channel's edit style from their videos and put it on a Figma or Canva style board. Installs its own tools on first use (macOS and Windows).",
+  "author": { "name": "ravikiran-panchal", "url": "https://github.com/ravikiran-panchal" },
+  "homepage": "https://github.com/ravikiran-panchal/style-study",
+  "repository": "https://github.com/ravikiran-panchal/style-study",
+  "license": "MIT",
+  "keywords": ["video", "editing", "style", "figma", "canva", "youtube", "shorts", "reels"]
+}
