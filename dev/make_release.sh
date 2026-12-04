@@ -32,7 +32,7 @@ tar -xzf "$C/py-mac.tar.gz" -C "$M"
 "$M/python/bin/python3" -m pip install --quiet --no-warn-script-location --no-compile numpy pillow
 unzip -o -q "$C/ffmpeg-mac.zip" -d "$M/bin"; unzip -o -q "$C/ffprobe-mac.zip" -d "$M/bin"
 # whisper-cli from Homebrew, made self-contained: copy its libraries next to it and point it at them
-W="$(brew --prefix whisper-cpp)"; G="$(brew --prefix ggml)"; O="$(brew --prefix libomp)"
+W="$(brew --prefix whisper.cpp)"; G="$(brew --prefix ggml)"; O="$(brew --prefix libomp)"
 cp "$W/bin/whisper-cli" "$M/bin/"
 cp -L "$W/lib/libwhisper.1.dylib" "$G/lib/libggml.1.dylib" "$G/lib/libggml-base.1.dylib" "$O/lib/libomp.dylib" "$M/bin/"
 cp "$G"/libexec/*.so "$M/bin/"
