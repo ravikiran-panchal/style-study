@@ -1,0 +1,160 @@
+STYLE-STUDY: STANDARD OPERATING PROCEDURE (for editors)
+=======================================================
+
+What it does
+------------
+You give it a creator's videos: links (YouTube videos, Shorts, Instagram reels, a playlist, a whole channel)
+or video files on your drive. It gives you back a STYLE BOARD in Figma or Canva:
+  - title + "Video by video": one row of stills per video
+  - one section per editing device ("01  Captions", "02  Hook" ...), each with three columns:
+       Anatomy          a real frame with arrows to short notes (size, position, colour, timing)
+       Motion           a strip of frames showing the move, with its steps
+       Every example    every example of that device across all the videos
+  - a Framing section (shot sizes, where the face sits) and a Pace section (measured shot lengths, cuts per minute)
+And a written style guide (style_guide.md) with every rule and where it was seen.
+
+Claude can't watch motion or hear sound. It reads stills, frame strips and transcripts. Music and SFX are
+not studied unless you describe them.
+
+What's in the folder
+--------------------
+  SOP.txt              this guide (for you)
+  README_FOR_CLAUDE.md setup notes for Claude Code
+  SKILL.md             the method Claude follows (you upload this to Claude chat, see step 3)
+  engine/              the programs (don't change)
+  mac/                 Mac launchers + bundled tools
+  windows/             Windows launchers + bundled tools
+  models/              the speech-recognition model
+
+
+STEP 1. INSTALL (once)
+----------------------
+Download it either way. Both work.
+  A) Releases page: style-study.zip (about 750 MB). Everything is already inside; works offline after.
+  B) The green "Code" button > Download ZIP (small). The first time you double-click any launcher,
+     it downloads the tools and the speech model by itself (about 700 MB, needs internet, once).
+Unzip it somewhere permanent, for example Documents/style-study.
+
+MAC (Apple Silicon: M1 to M5)
+  1. Open the style-study/mac folder.
+  2. The first time only, Mac blocks the launchers because they're downloaded files:
+       Right-click "1 - Get and analyse.command" > Open > Open.
+     If it still refuses: System Settings > Privacy & Security > scroll down > "Open Anyway".
+     Or in Terminal, once:   xattr -dr com.apple.quarantine ~/Documents/style-study
+     (change the path to wherever you unzipped it)
+  3. Code-button copy: a Terminal window shows "first-time setup" and downloads the tools. Wait for
+     READY; then it carries on to step 2 below. This happens only once.
+  Intel Mac: the launcher installs the tools with Homebrew instead. Install Homebrew first
+     (https://brew.sh), then double-click the launcher.
+
+WINDOWS (10 or 11, 64-bit)
+  1. Open the style-study\windows folder.
+  2. Double-click "1 - Get and analyse.bat". If Windows shows "Windows protected your PC":
+       More info > Run anyway.
+  3. Code-button copy: the window shows "first-time setup" and downloads the tools. Wait for READY;
+     then it carries on. This happens only once.
+
+No internet on the editing machine? Use download A (Releases), or download these files from the Releases
+page on another computer and unzip/copy them into the style-study folder:
+  style-study-mac-tools.zip or style-study-windows-tools.zip -> unzip inside style-study/ (fills mac/tools or windows/tools)
+  ggml-small.bin                                             -> put in style-study/models/
+(You still need internet to download the creator's videos, of course. Local files work offline.)
+
+INSTALL AS A CLAUDE CODE SKILL (Claude Code users, once)
+  Mac:      ln -s ~/Documents/style-study ~/.claude/skills/style-study
+  Windows:  mklink /J "%USERPROFILE%\.claude\skills\style-study" "%USERPROFILE%\Documents\style-study"
+            (Command Prompt; or just copy the whole folder there)
+  Change the path if you unzipped it somewhere else. Restart Claude Code; it now knows "style-study".
+
+
+STEP 2. GET AND ANALYSE THE VIDEOS
+----------------------------------
+  1. Double-click  "1 - Get and analyse"  (mac/ or windows/).
+  2. Type a name for the study (the creator or channel), press Enter.
+     The study folder is made in Documents/style-studies/<name>.
+  3. Paste the links and/or drag video files or a folder into the window, press Enter.
+       - a channel: paste its Videos or Shorts page, e.g. https://www.youtube.com/@creator/shorts
+       - several links: paste them with spaces between, or put them in a .txt file (one per line) and drag that in.
+  4. For a channel or playlist: how many videos (Enter = 10), and newest or most viewed.
+  5. Language: Enter for auto. Hinglish: type "en".
+  6. Wait. Downloads first, then each video is analysed (shots, words, stills). About 1 minute per
+     10-minute video on a recent Mac; slower on older PCs.
+  It opens the study's  for_claude  folder when done.
+  A link failed? Private, age-gated and Instagram links often need your browser's sign-in. Claude Code
+  can retry with your browser's cookies (it asks first). On Claude chat: download that video yourself
+  and drag the file in instead.
+
+
+STEP 3. LET CLAUDE STUDY THE STYLE
+----------------------------------
+A) With Claude Code (paid plan, desktop app or terminal)
+   Just ask, for example:
+       style-study of https://www.youtube.com/@creator/shorts, last 10 Shorts, Figma board
+   Claude asks what's missing (including "Figma or Canva?"), runs steps 2-5 itself, builds the board and
+   places it in Figma or Canva for you. You don't need the launchers.
+
+B) With Claude chat (free plan, claude.ai)
+   1. Start a new chat.
+   2. Upload SKILL.md (from the style-study folder). If your Claude has Settings > Capabilities > Skills,
+      you can instead upload style-study-skill.zip there once, and skip this every time after.
+   3. Upload from the study's  for_claude  folder: summary.md, the transcripts/*.md and the
+      sheets/*_overview.jpg images. If the chat won't take them all at once, send the rest next message.
+   4. Type what you want, for example:
+        Study this creator's edit style and write board.json for a Figma board. Focus on captions and hooks.
+   5. Claude may ask for:
+        - more sheets (upload the Vxx_shots_NN.jpg it names),
+        - extra stills or motion strips: double-click "2 - Extra stills", paste the references it gave you
+          (like V02@0:34.20), and upload the images it makes.
+   6. Claude replies with a block of text called board.json (and style_guide.md).
+      Click the block's copy button (or download it) and save it as a file named  board.json  inside the
+      study folder (next to study.json). Save style_guide.md there too.
+      (If you download it and it lands in Downloads, step 4 finds it there and asks to use it.)
+
+
+STEP 4. BUILD THE BOARD
+-----------------------
+  Double-click  "3 - Build board",  press Enter to use the last study (or drag the study folder in).
+  It asks:  Do you want a Figma board or a Canva board?  Type f or c.
+  It makes, in the study's  board  folder:
+     00_title.png, 01_captions.png, ...       one image per section, 3000 px wide
+     board.pdf                                 every section as one page
+     board.html                                open it in a browser to look at the whole board
+     board_manifest.json                       where each section goes (X/Y), for Figma
+  A note or arrow in the wrong place? Tell Claude which section and what's wrong; it gives you a new
+  board.json; save it and build again.
+
+
+STEP 5. PUT IT IN FIGMA OR CANVA
+--------------------------------
+  Claude Code does this for you (it uses the Figma app, your browser, or the Figma connector, and asks
+  you to sign in yourself if needed). By hand:
+
+  FIGMA
+    1. Open Figma (app or figma.com). Make a new Design file, or open the one for this study.
+    2. Add a page called "Style board".
+    3. Drag every PNG from the board folder onto the canvas.
+    4. Stack them in file-name order, top to bottom, at 100 %: X = 0 for all; Y from board_manifest.json
+       (each section 200 px under the one before).
+    5. Zoom out and check none is a grey placeholder (still uploading).
+
+  CANVA
+    1. canva.com > Create a design > Import file > choose board.pdf.
+    2. Canva opens it as a design with one page per section, in order. Rename it; done.
+    Or: Create a design > Custom size 3000 px wide, and add one PNG per page, in file-name order.
+
+
+TROUBLESHOOTING
+---------------
+  "can't find ffmpeg / whisper-cli / yt-dlp" -> setup didn't finish: double-click a launcher again (needs
+                                               internet), or use the Releases zip, or the "No internet" files.
+  "no Whisper model"                          -> ggml-small.bin must be inside style-study/models/.
+  Downloads that used to work now fail        -> double-click "Update downloader" (updates yt-dlp), try again.
+  Too many tiny shots / missed cuts           -> tell Claude: it re-runs that video with another threshold.
+  Wrong words heard (names, Hinglish)         -> tell Claude the right spelling.
+  Mac: "cannot be opened"                     -> step 1, the Open Anyway / xattr line.
+  Windows: window closes instantly            -> run the .bat from Command Prompt to read the error.
+
+Use the downloaded videos for private study. The board quotes stills to teach a style; don't re-publish
+someone else's videos.
+
+Licences of the bundled tools: THIRD_PARTY_LICENSES.txt
